@@ -9,7 +9,7 @@
     "start": "node scripts/serve-static.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
