@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# عُدّة | UDDA
 
-## Getting Started
+مجموعة أدوات يومية في واجهة عربية بسيطة: آلة حاسبة، ونسب وخصومات وهامش ربح، وتحويل وحدات، وحساب العمر والمدة بين تاريخين، وعدّاد كلمات، ومؤقّت.
+كل الحسابات تجري داخل المتصفح، دون خادم ولا حساب ولا خدمات خارجية.
 
-First, run the development server:
+## الأدوات
+
+- **الحاسبة:** أقواس ونسب مئوية (`200 + 10%` = 220)، ودعم لوحة المفاتيح والأرقام العربية، وسجلّ للعمليات.
+- **النسب:** كم يساوي ٪ من رقم، وكم ٪ يمثّل رقم من آخر، ونسبة التغيّر، والخصم، وهامش الربح ونسبة الإضافة، وسعر البيع لهامش مطلوب.
+- **الوحدات:** الطول، والوزن، والحرارة، والمساحة، والحجم، والسرعة، والبيانات.
+- **التواريخ:** العمر بالسنوات والأشهر والأيام، والأيام المتبقية لعيد الميلاد، والمدة بين تاريخين.
+- **الكلمات:** الكلمات والحروف والجمل والفقرات ووقت القراءة.
+- **المؤقّت:** مؤقّت تنازلي بتنبيه صوتي، وساعة إيقاف بلفّات.
+
+الواجهة من اليمين إلى اليسار، بوضع فاتح وداكن، ومتجاوبة مع الهاتف والحاسوب.
+
+## التشغيل محليًا
+
+يتطلب Node.js 22.18 أو أحدث.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## الفحص والاختبار
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test             # اختبارات منطق الحسابات (node --test)
+npm run typecheck
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## البناء والمعاينة الثابتة
 
-## Learn More
+```bash
+NEXT_PUBLIC_BASE_PATH=/udda npm run build   # يُنتج مجلد out/
+npm run preview                             # http://localhost:4173/udda/
+```
 
-To learn more about Next.js, take a look at the following resources:
+في PowerShell:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH = "/udda"; npm run build; npm run preview
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## النشر على GitHub Pages
 
-## Deploy on Vercel
+النشر تلقائي عبر `.github/workflows/deploy.yml` عند كل دفع إلى الفرع `main`.
+المسار الفرعي يُضبط تلقائيًا من اسم المستودع، فيصبح الرابط `https://<اسم-المستخدم>.github.io/<اسم-المستودع>/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+مرة واحدة بعد إنشاء المستودع: **Settings → Pages → Source: GitHub Actions**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## التقنيات
+
+Next.js (تصدير ثابت) · React · [Coss UI](https://coss.com/ui) (Base UI + Tailwind CSS) · next-themes · lucide-react · IBM Plex Sans Arabic، وكلها مفتوحة المصدر.
+
+مكونات `src/components/ui` منسوخة من Coss UI بترخيص MIT: Copyright (c) coss.com and Origin UI.
